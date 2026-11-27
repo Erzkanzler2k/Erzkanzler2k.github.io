@@ -3,7 +3,7 @@
 Одностраничное портфолио инженера-разработчика. Чистый HTML, CSS и немного
 ванильного JS: без сборки, фреймворков, аналитики и cookie-баннеров.
 
-**Живёт здесь:** https://erzkanzler.is-a.dev/
+**Живёт здесь:** https://erzkanzler.is-a.dev/ (после мержа is-a.dev PR; сейчас — https://erzkanzler2k.github.io/)
 **Зеркало:** https://erzkanzler2k.github.io/
 
 Родственный проект: [Erzkanzler Studio](https://studio.erzkanzler.is-a.dev/) — студия вайб-кодинга.

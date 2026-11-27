@@ -1,9 +1,12 @@
 /* Service Worker — cache-first for static assets, network-first for HTML */
 
-const CACHE_NAME = 'erzkanzler-v1';
+const CACHE_NAME = 'erzkanzler-v2';
+const OFFLINE_URL = '/index.html';
+
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/404.html',
   '/assets/css/style.css',
   '/assets/js/main.js',
   '/assets/fonts/inter-400.woff2',
@@ -24,43 +27,49 @@ const STATIC_ASSETS = [
   '/sitemap.xml',
 ];
 
-// Install — cache static assets
+// Install — cache each asset independently so one 404 cannot break install
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await Promise.all(
+        STATIC_ASSETS.map(async (url) => {
+          try {
+            await cache.add(url);
+          } catch (err) {
+            // Skip assets that are missing or redirect unexpectedly.
+          }
+        })
+      );
+    })()
   );
   self.skipWaiting();
 });
 
-// Activate — clean old caches
+// Activate — drop old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(
+        names.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name))
       );
-    })
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
-// Fetch — cache-first for static, network-first for HTML
+// Fetch — cache-first for static, network-first for HTML with offline fallback
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Skip non-GET requests
   if (request.method !== 'GET') return;
-
-  // Skip cross-origin requests
   if (url.origin !== location.origin) return;
 
-  // HTML — network-first (always fresh)
-  if (request.headers.get('accept')?.includes('text/html')) {
+  const isHTML = (request.headers.get('accept') || '').includes('text/html');
+
+  if (isHTML) {
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -68,20 +77,18 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(async () => {
+          return (await caches.match(request)) || (await caches.match(OFFLINE_URL));
+        })
     );
     return;
   }
 
-  // Static assets — cache-first
-  if (
+  const isStatic =
     url.pathname.startsWith('/assets/') ||
-    url.pathname.endsWith('.woff2') ||
-    url.pathname.endsWith('.jpg') ||
-    url.pathname.endsWith('.svg') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.js')
-  ) {
+    /\.(woff2|jpg|jpeg|png|svg|css|js)$/.test(url.pathname);
+
+  if (isStatic) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
@@ -95,7 +102,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Default — network-first
   event.respondWith(
     fetch(request)
       .then((response) => {

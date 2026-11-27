@@ -6,7 +6,9 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE_URL = "https://erzkanzler.is-a.dev/";
+// Временно — фактический адрес деплоя. После мержа is-a.dev PR
+// и настройки CNAME вернуть https://erzkanzler.is-a.dev/
+const SITE_URL = "https://erzkanzler2k.github.io/";
 const read = (p) => readFileSync(resolve(ROOT, p), "utf8");
 
 let failed = 0;
@@ -65,7 +67,7 @@ for (const prop of ["og:title", "og:description", "og:type", "og:locale", "og:si
 check("og:locale = ru_RU", /property="og:locale"[^>]+content="ru_RU"/.test(html));
 check("twitter:card", /name="twitter:card"/.test(html));
 const ogImage = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || "";
-check("og:image — абсолютный URL", /^https:\/\/erzkanzler\.is-a\.dev\//.test(ogImage), ogImage);
+check("og:image — абсолютный URL", ogImage.startsWith(SITE_URL), ogImage);
 check("og:image существует в репозитории", ogImage && existsSync(resolve(ROOT, ogImage.replace(SITE_URL, ""))));
 check("og:image:width/height", /og:image:width" content="1200"/.test(html) && /og:image:height" content="630"/.test(html));
 check("twitter:card = summary_large_image", /name="twitter:card" content="summary_large_image"/.test(html));

@@ -8,22 +8,6 @@
   var year = doc.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- шапка и прогресс скролла ---------- */
-  var header = doc.getElementById("site-header");
-  var bar = doc.getElementById("progress-bar");
-
-  function onScroll() {
-    var y = window.scrollY || doc.documentElement.scrollTop;
-    if (bar) {
-      var max = doc.documentElement.scrollHeight - window.innerHeight;
-      var pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
-      bar.style.width = pct.toFixed(2) + "%";
-    }
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
   /* ---------- появление блоков (CSS scroll-driven animations) ---------- */
   // Reveals handled via CSS animation-timeline: view()
   // Fallback for browsers without scroll-driven animations support
@@ -96,15 +80,14 @@
   var terminalBody = doc.getElementById("terminal-body");
 
   if (terminal && terminalToggle && terminalBody) {
+    function setTerminal(open) {
+      terminalBody.hidden = !open;
+      terminalToggle.setAttribute("aria-expanded", String(open));
+      terminalToggle.setAttribute("aria-label", open ? "Свернуть терминал" : "Показать терминал");
+    }
+
     terminalToggle.addEventListener("click", function () {
-      var isHidden = terminal.hidden;
-      terminal.hidden = !isHidden;
-      terminalToggle.setAttribute("aria-expanded", String(!isHidden));
-      terminal.setAttribute("aria-expanded", String(!isHidden));
-      if (!isHidden) {
-        // Focus the body for accessibility
-        terminalBody.focus();
-      }
+      setTerminal(terminalBody.hidden);
     });
 
     // Keyboard support
@@ -114,6 +97,9 @@
         terminalToggle.click();
       }
     });
+
+    // Markup starts expanded
+    setTerminal(!terminalBody.hidden);
   }
 
   /* ---------- service worker ---------- */

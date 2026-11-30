@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07080b">
+  <meta name="theme-color" content="#0b0d14">
   <meta name="color-scheme" content="dark">
   <script>document.documentElement.classList.add("js");</script>
 
@@ -33,34 +33,12 @@
   <meta name="author" content="Erzkanzler2k">
   <meta name="robots" content="index,follow">
   <meta name="format-detection" content="telephone=no">
+
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-cyr-400.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-400.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-600.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-cyr-600.woff2">
-  <link rel="preconnect" href="https://github.githubassets.com" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-500.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-cyr-500.woff2">
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* Critical CSS for hero - inlined to eliminate render-blocking */
-    :root{--bg:#07080b;--text:#e8eaed;--muted:#9aa4b2;--muted-soft:rgba(255,255,255,.55);--accent:#8b5cf6;--accent-2:#a78bfa;--accent-3:#4ade80;--line:#1f2430;--line-strong:#2d3548;--surface:#0e1117;--gradient:linear-gradient(135deg,#8b5cf6,#4ade80);--font-display:"Unbounded",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif;--font-mono:"JetBrains Mono",monospace;--ease:cubic-bezier(.4,0,.2,1);--radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-full:999px;--radius-card:var(--radius-lg);--radius-button:var(--radius-full);--radius-input:var(--radius-md);--radius-badge:var(--radius-sm);--radius-toggle:var(--radius-md);--space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:48px}
-    *, *::before, *::after{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:var(--font-body);font-size:1rem;line-height:1.65;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
-    .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
-    .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 0 80px;overflow:hidden}
-    .hero__inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;width:100%;margin:0 auto;padding:0 24px}
-    .hero__title{font-family:var(--font-display);font-size:clamp(2.3rem,10.5vw,3.2rem);font-weight:600;line-height:1.06;letter-spacing:-0.03em;margin:0 0 16px}
-    .hero__title-accent{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero__lead{font-size:clamp(0.95rem,1vw,1.05rem);line-height:1.7;color:var(--muted);max-width:54ch;margin:0 0 32px}
-    .hero__lead em{font-style:normal;color:var(--text);font-weight:500}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:var(--radius-button);font-family:var(--font-body);font-size:0.92rem;font-weight:500;text-decoration:none;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
-    .btn--primary{background:var(--gradient);color:#07080b;box-shadow:0 6px 24px -8px rgba(139,92,246,.9)}
-    .btn--primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(139,92,246,.9)}
-    .hero__meta{font-size:0.78rem;color:var(--muted);font-family:var(--font-mono);margin-top:24px}
-    .hero__meta strong{font-family:var(--font-display);font-size:0.9rem;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;margin-right:4px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-family:var(--font-mono);color:var(--accent-2);text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px}
-    .pulse-static{width:6px;height:6px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 12px rgba(74,222,128,.8)}
-    @media (max-width:860px){.hero__inner{grid-template-columns:1fr;gap:40px;text-align:center}.hero__lead{max-width:none}.hero__meta{margin-left:auto;margin-right:auto}}
-  </style>
 
   <script type="application/ld+json">
   {
@@ -78,19 +56,14 @@
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-  
-
-  <div class="bg" aria-hidden="true">
-    <div class="aurora aurora--1"></div>
-    <div class="aurora aurora--2"></div>
-    <div class="grid-overlay"></div>
-  </div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <span class="brand__mark" aria-hidden="true">E</span>
+        <svg class="brand__mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="4" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <circle cx="16" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M6.5 10h7" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
         <span class="brand__text">erzkanzler<span class="brand__dot">.</span>dev</span>
       </a>
 
@@ -116,90 +89,106 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__content">
-          <p class="eyebrow" data-reveal>
-            <span class="pulse-static" aria-hidden="true"></span>
-            Инженер-разработчик · open source
-          </p>
+          <p class="eyebrow">Инженер-разработчик</p>
 
-          <h1 class="hero__title" id="hero-title" data-reveal>
+          <h1 class="hero__title" id="hero-title">
             Erzkanzler<span class="hero__title-accent">2k</span>
           </h1>
 
-          <p class="hero__lead" data-reveal>
+          <p class="hero__lead">
             Собираю системы, которые работают <em>локально</em>: P2P-мессенджеры
             на Rust, Android-приложения на Kotlin, WebAssembly в браузере и AI,
             который не утекает в облако. Минимум зависимостей, максимум контроля
             у пользователя.
           </p>
 
-          <div class="hero__cta" data-reveal>
-            <a class="btn btn--primary" href="#projects">
-              Избранные проекты <span aria-hidden="true">↓</span>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">Избранные проекты</a>
+            <a class="btn btn--ghost" href="https://github.com/Erzkanzler2k" target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
 
-          <p class="hero__meta" data-reveal>
-            <strong>29</strong> репозиториев · <strong>6</strong> языков · <strong>2020</strong> старт
+          <p class="hero__meta">
+            <span><strong>29</strong> репозиториев</span>
+            <span><strong>6</strong> языков</span>
+            <span><strong>2020</strong> — старт</span>
           </p>
         </div>
 
-        <div class="hero__visual" data-reveal>
-          <div class="terminal" id="terminal">
-            <button class="terminal__toggle" type="button" aria-expanded="true" aria-controls="terminal-body" aria-label="Свернуть терминал">
-              <span class="terminal__toggle-icon" aria-hidden="true">▼</span>
-              <span>~/erzkanzler</span>
-            </button>
-            <pre class="terminal__body" id="terminal-body" role="img" aria-label="Краткая сводка о разработчике"><code><span class="c-prompt">$</span> whoami
-<span class="c-out">erzkanzler — systems & product engineer</span>
-<span class="c-prompt">$</span> ls stack/
-<span class="c-out">rust  kotlin  typescript  python  csharp  dart</span>
-<span class="c-prompt">$</span> cat focus.txt
-<span class="c-out">p2p · privacy · wasm · local ai</span>
-<span class="c-prompt">$</span> status
-<span class="c-ok">● open to collabs</span><span class="c-caret" aria-hidden="true">_</span></code></pre>
-          </div>
+        <div class="hero__visual">
+          <figure class="session" aria-labelledby="session-title">
+            <div class="session__head">
+              <span class="session__title" id="session-title">P2P-сессия</span>
+              <span class="session__status"><span class="status-dot" aria-hidden="true"></span>напрямую</span>
+            </div>
+
+            <div class="session__peers">
+              <div class="session__peer">
+                <span class="session__node" aria-hidden="true"></span>
+                <span class="session__peer-name">peer A</span>
+                <span class="session__peer-meta">локально</span>
+              </div>
+              <span class="session__link" aria-hidden="true"></span>
+              <div class="session__peer">
+                <span class="session__node" aria-hidden="true"></span>
+                <span class="session__peer-name">peer B</span>
+                <span class="session__peer-meta">локально</span>
+              </div>
+            </div>
+
+            <dl class="session__meta">
+              <div><dt>транспорт</dt><dd>direct</dd></div>
+              <div><dt>шифрование</dt><dd>E2E</dd></div>
+              <div><dt>сервер</dt><dd>нет</dd></div>
+            </dl>
+
+            <div class="session__log" aria-hidden="true">
+              <p><span>peer A</span>handshake</p>
+              <p><span>peer B</span>connected</p>
+            </div>
+
+            <figcaption class="session__note">схема протокола, не скриншот</figcaption>
+          </figure>
         </div>
       </div>
-
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="section-index">01</span>
           <h2 id="about-title">О себе</h2>
-          <p class="section-sub">Нижний уровень без догм, продуктовый слой без компромиссов.</p>
+          <p class="section-sub">Нижний уровень без догм, продуктовый слой без компромиссов</p>
         </div>
 
         <div class="about__grid">
           <div class="about__text">
-            <p data-reveal>
+            <p>
               Я работаю на стыке системного и продуктового кода. Мне интересно,
               как вещь устроена внутри — сетевые протоколы, память, шейдеры,
               WebAssembly — и как из этого собрать интерфейс, которым приятно
               пользоваться каждый день.
             </p>
-            <p data-reveal>
+            <p>
               Большая часть моих проектов построена вокруг приватности:
               end-to-end шифрование, отсутствие обязательного сервера, модели,
               которые считают на устройстве. Если задачу можно решить без
               облака, я решу её без облака.
             </p>
-            <p data-reveal>
+            <p>
               Люблю доводить до конца: от прототипа и архитектурного решения
               до полировки анимаций, сборки релиза и деплоя. Код открыт —
               почти всё лежит на GitHub.
             </p>
-            <p class="about__proof" data-reveal>
-              Все проекты — в открытом коде на GitHub
-            </p>
+            <p class="about__proof">Все проекты — в открытом коде на GitHub</p>
           </div>
 
-          <dl class="facts" data-reveal>
+          <dl class="facts">
             <div><dt>Фокус</dt><dd>P2P, приватность, локальный AI</dd></div>
             <div><dt>Стек</dt><dd>Rust, Kotlin, TypeScript, Python, C#</dd></div>
             <div><dt>Формат</dt><dd>Открытый код, личные проекты</dd></div>
-            <div><dt>Статус</dt><dd><span class="dot" aria-hidden="true"></span> открыт к open-source</dd></div>
+            <div><dt>Статус</dt><dd><span class="dot" aria-hidden="true"></span>открыт к open-source</dd></div>
           </dl>
         </div>
       </div>
@@ -207,74 +196,74 @@
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="section-index">02</span>
           <h2 id="projects-title">Проекты</h2>
         </div>
 
         <div class="worklist">
-          <a class="work" href="https://github.com/Erzkanzler2k/messager" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="work" href="https://github.com/Erzkanzler2k/messager" target="_blank" rel="noopener noreferrer">
             <span class="work__num" aria-hidden="true">01</span>
             <div class="work__body">
               <h3>Messager</h3>
-              <p class="work__desc">Децентрализованный P2P-мессенджер с E2E шифрованием: ядро на Rust, интерфейс на Flutter.</p>
-              <ul class="chips"><li>Rust</li><li>Flutter</li><li>E2E</li></ul>
+              <p class="work__desc">Децентрализованный P2P-мессенджер с E2E шифрованием: ядро на Rust, интерфейс на Flutter</p>
+              <p class="work__meta">Rust · Flutter · E2E</p>
             </div>
             <span class="work__arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="work" href="https://github.com/Erzkanzler2k/rift-web-app" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="work" href="https://github.com/Erzkanzler2k/rift-web-app" target="_blank" rel="noopener noreferrer">
             <span class="work__num" aria-hidden="true">02</span>
             <div class="work__body">
               <h3>Rift Web</h3>
-              <p class="work__desc">Тот же P2P-мессенджер в браузере: ядро на Rust, скомпилированное в WebAssembly без бэкенда.</p>
-              <ul class="chips"><li>Rust</li><li>WebAssembly</li><li>JS</li></ul>
+              <p class="work__desc">Тот же P2P-мессенджер в браузере: ядро на Rust, скомпилированное в WebAssembly без бэкенда</p>
+              <p class="work__meta">Rust · WebAssembly · JS</p>
             </div>
             <span class="work__arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="work" href="https://github.com/Erzkanzler2k/wardrobe-app" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="work" href="https://github.com/Erzkanzler2k/wardrobe-app" target="_blank" rel="noopener noreferrer">
             <span class="work__num" aria-hidden="true">03</span>
             <div class="work__body">
               <h3>WiseWear</h3>
-              <p class="work__desc">Умный гардероб с AI-стилистом: учёт вещей, сборка образов и рекомендации по погоде. Web и Android из одной кодовой базы.</p>
-              <ul class="chips"><li>TypeScript</li><li>Android</li><li>AI</li></ul>
+              <p class="work__desc">Умный гардероб с AI-стилистом: учёт вещей, сборка образов и рекомендации по погоде. Web и Android из одной кодовой базы</p>
+              <p class="work__meta">TypeScript · Android · AI</p>
             </div>
             <span class="work__arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="work" href="https://github.com/Erzkanzler2k/plenka" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="work" href="https://github.com/Erzkanzler2k/plenka" target="_blank" rel="noopener noreferrer">
             <span class="work__num" aria-hidden="true">04</span>
             <div class="work__body">
               <h3>Плёнка</h3>
-              <p class="work__desc">Android-приложение и лендинг: собственный визуальный язык и кинематографичная эстетика в мобильном интерфейсе.</p>
-              <ul class="chips"><li>Kotlin</li><li>Android</li><li>CSS</li></ul>
+              <p class="work__desc">Android-приложение и лендинг: собственный визуальный язык и кинематографичная эстетика в мобильном интерфейсе</p>
+              <p class="work__meta">Kotlin · Android · CSS</p>
             </div>
             <span class="work__arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="work" href="https://github.com/Erzkanzler2k/devushka-na-dache" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="work" href="https://github.com/Erzkanzler2k/devushka-na-dache" target="_blank" rel="noopener noreferrer">
             <span class="work__num" aria-hidden="true">05</span>
             <div class="work__body">
               <h3>Девушка на даче</h3>
-              <p class="work__desc">Idle-ферма для Яндекс Игр: игровой цикл на Phaser 3, сборка на Vite, арт из Google Flow.</p>
-              <ul class="chips"><li>Phaser 3</li><li>JavaScript</li><li>Games</li></ul>
+              <p class="work__desc">Idle-ферма для Яндекс Игр: игровой цикл на Phaser 3, сборка на Vite, арт из Google Flow</p>
+              <p class="work__meta">Phaser 3 · JavaScript · Games</p>
             </div>
             <span class="work__arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="work" href="https://github.com/Erzkanzler2k/dx11-visual-debug-overlay" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="work" href="https://github.com/Erzkanzler2k/dx11-visual-debug-overlay" target="_blank" rel="noopener noreferrer">
             <span class="work__num" aria-hidden="true">06</span>
             <div class="work__body">
               <h3>DX11 Debug Overlay</h3>
-              <p class="work__desc">База для визуальной отладки в DirectX 11: оверлей на ImGui, готовый к встройке в рендер-пайплайн.</p>
-              <ul class="chips"><li>C#</li><li>DirectX 11</li><li>ImGui</li></ul>
+              <p class="work__desc">База для визуальной отладки в DirectX 11: оверлей на ImGui, готовый к встройке в рендер-пайплайн</p>
+              <p class="work__meta">C# · DirectX 11 · ImGui</p>
             </div>
             <span class="work__arrow" aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <p class="worklist__more" data-reveal>
+        <p class="worklist__more">
           <a href="https://github.com/Erzkanzler2k?tab=repositories" target="_blank" rel="noopener noreferrer">
             Все репозитории на GitHub <span aria-hidden="true">↗</span>
           </a>
@@ -284,51 +273,51 @@
 
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="section-index">03</span>
           <h2 id="skills-title">Стек</h2>
-          <p class="section-sub">Инструменты выбираю под задачу, а не под тренд.</p>
+          <p class="section-sub">Инструменты выбираю под задачу, а не под тренд</p>
         </div>
 
         <div class="tag-groups">
-          <div data-reveal>
+          <div>
             <h3>Языки</h3>
             <ul class="tags">
-              <li><span class="tag__name">Rust</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">Kotlin</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">TypeScript</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">Python</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">C#</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">Dart</span><span class="tag__level" aria-hidden="true">○○○</span><span class="sr-only">Базово</span></li>
+              <li><span class="tag__name">Rust</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">Kotlin</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">TypeScript</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">Python</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">C#</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">Dart</span><span class="tag__level">базово</span></li>
             </ul>
           </div>
-          <div data-reveal>
+          <div>
             <h3>Платформы</h3>
             <ul class="tags">
-              <li><span class="tag__name">Android</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">Web</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">WebAssembly</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">Flutter</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">Capacitor</span><span class="tag__level" aria-hidden="true">○○○</span><span class="sr-only">Базово</span></li>
+              <li><span class="tag__name">Android</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">Web</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">WebAssembly</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">Flutter</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">Capacitor</span><span class="tag__level">базово</span></li>
             </ul>
           </div>
-          <div data-reveal>
+          <div>
             <h3>Графика и игры</h3>
             <ul class="tags">
-              <li><span class="tag__name">Phaser 3</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">Three.js</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">Canvas</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">DirectX 11</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">ImGui</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
+              <li><span class="tag__name">Phaser 3</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">Three.js</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">Canvas</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">DirectX 11</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">ImGui</span><span class="tag__level">уверенно</span></li>
             </ul>
           </div>
-          <div data-reveal>
+          <div>
             <h3>AI и автоматизация</h3>
             <ul class="tags">
-              <li><span class="tag__name">Локальные LLM</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">On-device inference</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
-              <li><span class="tag__name">CDP-автоматизация</span><span class="tag__level" aria-hidden="true">●○○</span><span class="sr-only">Эксперт</span></li>
-              <li><span class="tag__name">Пайплайны</span><span class="tag__level" aria-hidden="true">●●○</span><span class="sr-only">Уверенно</span></li>
+              <li><span class="tag__name">Локальные LLM</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">On-device inference</span><span class="tag__level">уверенно</span></li>
+              <li><span class="tag__name">CDP-автоматизация</span><span class="tag__level">эксперт</span></li>
+              <li><span class="tag__name">Пайплайны</span><span class="tag__level">уверенно</span></li>
             </ul>
           </div>
         </div>
@@ -337,26 +326,26 @@
 
     <section class="section" id="approach" aria-labelledby="approach-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="section-index">04</span>
           <h2 id="approach-title">Подход</h2>
-          <p class="section-sub">Три правила, по которым я принимаю технические решения.</p>
+          <p class="section-sub">Три правила, по которым я принимаю технические решения</p>
         </div>
 
         <ol class="principles">
-          <li data-reveal>
+          <li>
             <span class="principles__num" aria-hidden="true">01</span>
             <h3>Локально по умолчанию</h3>
             <p>Данные и вычисления остаются у пользователя. Облако — только если без него задача объективно не решается.</p>
-            <p class="principle__proof">Messager & Rift Web: P2P без серверов</p>
+            <p class="principle__proof">Messager и Rift Web: P2P без серверов</p>
           </li>
-          <li data-reveal>
+          <li>
             <span class="principles__num" aria-hidden="true">02</span>
             <h3>Сначала работающий срез</h3>
             <p>Вертикальный прототип раньше идеальной архитектуры: он показывает, где решение ломается, пока это дёшево.</p>
             <p class="principle__proof">WiseWear: один код на Web и Android</p>
           </li>
-          <li data-reveal>
+          <li>
             <span class="principles__num" aria-hidden="true">03</span>
             <h3>Минимум зависимостей</h3>
             <p>Каждая библиотека — это поверхность отказа, обновлений и слежки. Меньше зависимостей — дольше живёт продукт.</p>
@@ -368,12 +357,10 @@
 
     <section class="section section--contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-panel" data-reveal>
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Открыт к open-source</p>
-          <h2 id="contact-title">Интересна<br>коллаборация?</h2>
-          <p class="contact-panel__value" data-reveal>
-            P2P, Rust, локальный AI — помогу с архитектурой и кодом
-          </p>
+        <div class="contact-panel">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Открыт к сотрудничеству</p>
+          <h2 id="contact-title">Связаться</h2>
+          <p class="contact-panel__value">P2P, Rust, локальный AI — помогу с архитектурой и кодом</p>
           <p class="contact-panel__lead">
             Открыт к совместным open-source проектам, обсуждению архитектуры
             и обмену опытом. Весь код и контакты — на GitHub.
@@ -382,7 +369,7 @@
             <a class="btn btn--primary" href="https://github.com/Erzkanzler2k" target="_blank" rel="noopener noreferrer">
               Профиль на GitHub <span aria-hidden="true">↗</span>
             </a>
-            <a class="btn btn--ghost" href="#projects">Ещё раз проекты</a>
+            <a class="btn btn--ghost" href="#projects">Проекты</a>
           </div>
           <p class="contact-panel__note">GitHub — основной канал связи. Все проекты открыты.</p>
         </div>

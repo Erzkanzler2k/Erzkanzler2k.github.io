@@ -2,44 +2,10 @@
   "use strict";
 
   var doc = document;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- год в футере ---------- */
   var year = doc.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
-
-  /* ---------- появление блоков (CSS scroll-driven animations) ---------- */
-  // Reveals handled via CSS animation-timeline: view()
-  // Fallback for browsers without scroll-driven animations support
-  if (!("animationTimeline" in document.documentElement.style)) {
-    var revealables = Array.prototype.slice.call(doc.querySelectorAll("[data-reveal]"));
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      var revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-in");
-            revealObserver.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
-      );
-      revealables.forEach(function (el) { revealObserver.observe(el); });
-    } else {
-      revealables.forEach(function (el) { el.classList.add("is-in"); });
-    }
-  }
-
-  /* ---------- подсветка карточек под курсором ---------- */
-  if (window.matchMedia("(hover: hover)").matches && !reduceMotion) {
-    doc.querySelectorAll(".project-card").forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", event.clientX - rect.left + "px");
-        card.style.setProperty("--my", event.clientY - rect.top + "px");
-      });
-    });
-  }
 
   /* ---------- мобильное меню ---------- */
   var toggle = doc.getElementById("nav-toggle");
@@ -74,39 +40,11 @@
     });
   }
 
-  /* ---------- терминал toggle ---------- */
-  var terminal = doc.getElementById("terminal");
-  var terminalToggle = terminal && terminal.querySelector(".terminal__toggle");
-  var terminalBody = doc.getElementById("terminal-body");
-
-  if (terminal && terminalToggle && terminalBody) {
-    function setTerminal(open) {
-      terminalBody.hidden = !open;
-      terminalToggle.setAttribute("aria-expanded", String(open));
-      terminalToggle.setAttribute("aria-label", open ? "Свернуть терминал" : "Показать терминал");
-    }
-
-    terminalToggle.addEventListener("click", function () {
-      setTerminal(terminalBody.hidden);
-    });
-
-    // Keyboard support
-    terminalToggle.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        terminalToggle.click();
-      }
-    });
-
-    // Markup starts expanded
-    setTerminal(!terminalBody.hidden);
-  }
-
   /* ---------- service worker ---------- */
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function (err) {
-        console.warn('SW registration failed:', err);
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {
+        // Offline caching is an enhancement; the page works without it.
       });
     });
   }

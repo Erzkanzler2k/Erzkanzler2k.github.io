@@ -3,17 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07080b">
+  <meta name="theme-color" content="#0b0d14">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex">
   <title>404 — страница не найдена · Erzkanzler</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-400.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-600.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-500.woff2">
   <style>
     @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/assets/fonts/inter-400.woff2") format("woff2"); }
-    @font-face { font-family: "Unbounded"; font-weight: 600; font-display: swap; src: url("/assets/fonts/unbounded-600.woff2") format("woff2"); }
-    :root { color-scheme: dark; }
+    @font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("/assets/fonts/inter-500.woff2") format("woff2"); }
+    :root {
+      color-scheme: dark;
+      --ink-0: #07080d;
+      --ink-1: #0b0d14;
+      --text: #eef0f5;
+      --text-2: #a3a9b8;
+      --text-3: #7a8296;
+      --line: rgba(238, 240, 245, 0.08);
+      --accent: #e8a33d;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -21,40 +30,45 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      background: radial-gradient(900px circle at 50% -10%, rgba(139,92,246,.22), transparent 60%), #07080b;
-      color: #edeef4;
+      background: var(--ink-1);
+      color: var(--text);
       font-family: "Inter", system-ui, sans-serif;
       text-align: center;
     }
+    .mark { width: 32px; height: 32px; margin: 0 auto 24px; color: var(--accent); }
     .code {
-      font-family: "Unbounded", sans-serif;
-      font-size: clamp(4rem, 18vw, 9rem);
+      font-size: clamp(4rem, 16vw, 7rem);
+      font-weight: 500;
       line-height: 1;
-      letter-spacing: -0.05em;
-      background: linear-gradient(135deg, #8b5cf6, #22d3ee);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      letter-spacing: -0.03em;
+      color: var(--text-3);
       margin: 0;
     }
-    p { color: #9096a8; max-width: 46ch; margin: 18px auto 0; line-height: 1.65; }
+    p { color: var(--text-2); max-width: 44ch; margin: 16px auto 0; line-height: 1.65; }
     a {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: 28px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #8b5cf6, #22d3ee);
-      color: #06070a;
-      font-weight: 600;
+      margin-top: 32px;
+      min-height: 44px;
+      padding: 0 24px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--ink-0);
+      font-weight: 500;
       text-decoration: none;
     }
-    a:hover { filter: brightness(1.08); }
+    a:hover { background: #ffffff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <div>
+    <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="4" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+      <circle cx="16" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+      <path d="M6.5 10h7" stroke="currentColor" stroke-width="1.5"></path>
+    </svg>
     <p class="code">404</p>
     <p>Такой страницы нет. Возможно, ссылка устарела или в адресе опечатка.</p>
     <a href="/">На главную <span aria-hidden="true">→</span></a>

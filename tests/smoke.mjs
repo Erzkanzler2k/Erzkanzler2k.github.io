@@ -103,16 +103,17 @@ try {
     (await page.evaluate(() => document.fonts.ready.then(() => document.fonts.status))) === "loaded"
   );
 
-  console.log("\n\x1b[1mТерминал\x1b[0m");
-  const termBody = page.locator("#terminal-body");
-  check("тело терминала видно по умолчанию", await termBody.isVisible());
-  const termToggle = page.locator(".terminal__toggle");
-  await termToggle.click();
-  check("клик сворачивает терминал", await termBody.isHidden());
-  check("aria-expanded=false после сворачивания", (await termToggle.getAttribute("aria-expanded")) === "false");
-  await termToggle.click();
-  check("повторный клик разворачивает", await termBody.isVisible());
-  check("aria-expanded=true после разворачивания", (await termToggle.getAttribute("aria-expanded")) === "true");
+  console.log("\n\x1b[1mHero visual\x1b[0m");
+  check("панель P2P-сессии видна", await page.locator(".session").isVisible());
+  check("в сессии два узла", (await page.locator(".session__node").count()) === 2);
+  check(
+    "заголовок без градиента",
+    await page.evaluate(() => getComputedStyle(document.querySelector("h1")).backgroundImage === "none")
+  );
+  check(
+    "фон страницы — чернильный",
+    await page.evaluate(() => getComputedStyle(document.body).backgroundColor === "rgb(11, 13, 20)")
+  );
 
   console.log("\n\x1b[1mЯкоря и раскладка (1440)\x1b[0m");
   await page.locator('.nav__list a[href="#projects"]').click();
@@ -132,30 +133,16 @@ try {
   const overflow1440 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check("нет горизонтального скролла на 1440", overflow1440 <= 1, String(overflow1440));
 
-  console.log("\n\x1b[1mСекции и reveal (content-visibility)\x1b[0m");
+  console.log("\n\x1b[1mСекции\x1b[0m");
   const heights = await page.evaluate(() => {
     const ids = ["about", "projects", "skills", "approach", "contact"];
     return ids.map((id) => ({ id, h: document.getElementById(id).getBoundingClientRect().height }));
   });
   for (const { id, h } of heights) check(`секция #${id} имеет высоту`, h > 100, `${Math.round(h)}px`);
-
-  await page.evaluate(async () => {
-    const step = window.innerHeight * 0.8;
-    for (let y = 0; y < document.body.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 60));
-    }
-    window.scrollTo(0, document.body.scrollHeight);
-  });
-  await page.waitForTimeout(400);
-  const invisible = await page.evaluate(
-    () =>
-      [...document.querySelectorAll("[data-reveal]")].filter((el) => {
-        const s = getComputedStyle(el);
-        return Number(s.opacity) < 0.9;
-      }).length
+  const hiddenSections = await page.evaluate(
+    () => [...document.querySelectorAll("main section")].filter((el) => getComputedStyle(el).opacity !== "1").length
   );
-  check("все data-reveal видны после прокрутки", invisible === 0, `${invisible} скрытых`);
+  check("все секции видимы", hiddenSections === 0, `${hiddenSections} скрытых`);
 
   console.log("\n\x1b[1mФокус и skip-link\x1b[0m");
   await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });

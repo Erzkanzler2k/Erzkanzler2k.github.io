@@ -1,6 +1,6 @@
 /* Service Worker — cache-first for static assets, network-first for HTML */
 
-const CACHE_NAME = 'erzkanzler-v3';
+const CACHE_NAME = 'erzkanzler-v4';
 const OFFLINE_URL = '/index.html';
 
 const STATIC_ASSETS = [
@@ -11,16 +11,8 @@ const STATIC_ASSETS = [
   '/assets/js/main.js',
   '/assets/fonts/inter-400.woff2',
   '/assets/fonts/inter-500.woff2',
-  '/assets/fonts/inter-600.woff2',
   '/assets/fonts/inter-cyr-400.woff2',
   '/assets/fonts/inter-cyr-500.woff2',
-  '/assets/fonts/inter-cyr-600.woff2',
-  '/assets/fonts/unbounded-400.woff2',
-  '/assets/fonts/unbounded-600.woff2',
-  '/assets/fonts/unbounded-700.woff2',
-  '/assets/fonts/unbounded-cyr-400.woff2',
-  '/assets/fonts/unbounded-cyr-600.woff2',
-  '/assets/fonts/unbounded-cyr-700.woff2',
   '/assets/img/og.jpg',
   '/favicon.svg',
   '/manifest.webmanifest',

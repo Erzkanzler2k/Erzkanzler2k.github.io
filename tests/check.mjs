@@ -148,7 +148,7 @@ const preloadHrefs = [...html.matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>
 check("есть preload шрифтов", preloadHrefs.length >= 2, String(preloadHrefs.length));
 for (const h of preloadHrefs) check(`preload-файл существует: ${h}`, existsSync(resolve(ROOT, h.replace(/^\//, ""))));
 const css = read("assets/css/style.css");
-const fontSrcs = [...css.matchAll(/src:\s*url\('\.\.\/fonts\/([^']+)'\)/g)].map((m) => m[1]);
+const fontSrcs = [...css.matchAll(/src:\s*url\(["']\.\.\/fonts\/([^"']+)["']\)/g)].map((m) => m[1]);
 check("есть @font-face", fontSrcs.length >= 2, String(fontSrcs.length));
 for (const f of [...new Set(fontSrcs)]) check(`файл шрифта существует: ${f}`, existsSync(resolve(ROOT, "assets/fonts", f)));
 check("нет внешних Google Fonts", !html.includes("fonts.googleapis.com") && !read("404.html").includes("fonts.googleapis.com"));
@@ -174,18 +174,16 @@ const apple = (html.match(/<link[^>]+rel="apple-touch-icon"[^>]+href="([^"]+)"/)
 check("apple-touch-icon подключён", !!apple);
 if (apple) check("apple-touch-icon существует", existsSync(resolve(ROOT, apple.replace(/^\//, ""))));
 
-section("Терминал: доступность и переключение");
-const term = (html.match(/<div class="terminal" id="terminal"([^>]*)>/) || [])[1];
-check("контейнер терминала без hidden", term !== undefined && !/\bhidden\b/.test(term));
-check("у терминала есть тело с id", /id="terminal-body"/.test(html));
-check("toggle aria-controls → terminal-body", /aria-controls="terminal-body"/.test(html));
-check("toggle стартует развёрнутым", /class="terminal__toggle"[^>]*aria-expanded="true"/.test(html));
-check("JS управляет телом, а не контейнером", read("assets/js/main.js").includes("terminalBody.hidden"));
+section("Hero visual: P2P-сессия");
+check("есть блок .session", /class="session"/.test(html));
+check("сессия подписана для AT", /aria-labelledby="session-title"/.test(html) && /id="session-title"/.test(html));
+check("в сессии два узла", (html.match(/class="session__node"/g) || []).length === 2);
+check("нет фейкового терминала", !/class="terminal/.test(html) && !/terminal-body/.test(html));
+check("нет data-reveal", !/data-reveal/.test(html));
 
 section("Доступность: фокус, тач, уровни");
 check("нет англ. aria-label уровней", !/aria-label="(Expert|Proficient|Familiar)"/.test(html));
-check("уровни скрыты через sr-only", (html.match(/class="sr-only"/g) || []).length >= 5);
-check("CSS: .sr-only определён", css.includes(".sr-only"));
+check("уровни навыков — текст, не точки", !/[●○]/.test(html) && /class="tag__level"/.test(html));
 check("CSS: глобальный focus-visible", /:focus-visible\s*\{/.test(css));
 check("CSS: touch-action", css.includes("touch-action: manipulation"));
 check("CSS: text-wrap balance", css.includes("text-wrap: balance"));
@@ -194,6 +192,18 @@ section("Производительность");
 check("нет внешних render-blocking стилей", !/<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//.test(html));
 const cssKb = statSync(resolve(ROOT, "assets/css/style.css")).size / 1024;
 check(`CSS в бюджете (${cssKb.toFixed(1)}KB < 60)`, cssKb < 60);
+
+section("Unslop: анти-слоп гарды");
+check("нет фиолетового/цианового", !/#8b5cf6|#22d3ee|#6d8bff|rgba\(139, 92, 246/.test(css));
+check("нет --gradient", !css.includes("--gradient"));
+check("нет gradient text", !/background-clip:\s*text/.test(css));
+check("нет бесконечных анимаций", !/animation:[^;]*infinite/.test(css));
+check("нет uppercase-лейблов", !/text-transform:\s*uppercase/.test(css));
+check("нет блобов, сетки и шума", !/\.aurora|\.grid-overlay|\.grain/.test(css) && !/class="(aurora|grain|grid-overlay)/.test(html));
+check("кнопки не пилюли", /--radius-control:\s*8px/.test(css) && !/--radius-control:\s*999px/.test(css));
+check("один акцент", (css.match(/--accent:/g) || []).length === 1);
+check("нет Unbounded", !/Unbounded/.test(css) && !existsSync(resolve(ROOT, "assets/fonts/unbounded-400.woff2")));
+check("нет emoji", !/[\u{1F300}-\u{1FAFF}]/u.test(html));
 
 section("CI");
 check("есть workflow", existsSync(resolve(ROOT, ".github/workflows/checks.yml")));

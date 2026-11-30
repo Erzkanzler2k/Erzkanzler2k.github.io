@@ -127,8 +127,12 @@
           var link = map[entry.target.id];
           if (!link) return;
           if (entry.isIntersecting) {
-            navLinks.forEach(function (l) { l.classList.remove("is-active"); });
+            navLinks.forEach(function (l) {
+              l.classList.remove("is-active");
+              l.removeAttribute("aria-current");
+            });
             link.classList.add("is-active");
+            link.setAttribute("aria-current", "location");
           }
         });
       },

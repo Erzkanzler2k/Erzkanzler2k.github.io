@@ -7,7 +7,9 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node tests/check.mjs"
+    "test": "node tests/check.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "test:all": "node tests/check.mjs && node tests/smoke.mjs"
   },
   "repository": {
     "type": "git",

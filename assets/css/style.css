@@ -656,6 +656,13 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .terminal__body[hidden] { display: none; }
 
+/* visible focus for every interactive element */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: var(--radius-badge);
+}
+
 /* screen-reader only */
 .sr-only {
   position: absolute;

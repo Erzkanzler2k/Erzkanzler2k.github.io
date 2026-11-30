@@ -129,5 +129,83 @@ check("sitemap содержит продовый URL", sitemap.includes(`<loc>${
 check("sitemap валидный XML-каркас", /<urlset[\s\S]*<\/urlset>/.test(sitemap));
 check("404.html ведёт на главную", /href="\/"/.test(read("404.html")));
 
+
+section("Честность контента (регресс-гарды)");
+const banned = ["50k+", "★2.3k", "10k+", "Featured в Google Play", "3 коммерческих", "3 проекта в проде", "MVP за 3 недели"];
+for (const b of banned) check(`нет непроверяемой метрики «${b}»`, !html.includes(b));
+
+section("SEO: согласованность URL");
+const ogUrl = (html.match(/property="og:url" content="([^"]+)"/) || [])[1] || "";
+check("og:url = canonical", ogUrl === SITE_URL, ogUrl);
+const twImage = (html.match(/name="twitter:image" content="([^"]+)"/) || [])[1] || "";
+check("twitter:image абсолютный", twImage.startsWith(SITE_URL), twImage);
+check('rel="me" на GitHub', /<link[^>]+rel="me"[^>]+href="https:\/\/github\.com\/Erzkanzler2k"/.test(html));
+check("meta author", /<meta[^>]+name="author"/.test(html));
+check("meta robots index", /<meta[^>]+name="robots"[^>]+content="index/.test(html));
+
+section("Шрифты: preload и @font-face");
+const preloadHrefs = [...html.matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
+check("есть preload шрифтов", preloadHrefs.length >= 2, String(preloadHrefs.length));
+for (const h of preloadHrefs) check(`preload-файл существует: ${h}`, existsSync(resolve(ROOT, h.replace(/^\//, ""))));
+const css = read("assets/css/style.css");
+const fontSrcs = [...css.matchAll(/src:\s*url\('\.\.\/fonts\/([^']+)'\)/g)].map((m) => m[1]);
+check("есть @font-face", fontSrcs.length >= 2, String(fontSrcs.length));
+for (const f of [...new Set(fontSrcs)]) check(`файл шрифта существует: ${f}`, existsSync(resolve(ROOT, "assets/fonts", f)));
+check("нет внешних Google Fonts", !html.includes("fonts.googleapis.com") && !read("404.html").includes("fonts.googleapis.com"));
+check("404 использует локальные шрифты", /\/assets\/fonts\//.test(read("404.html")));
+
+section("PWA и иконки");
+const manifestPath = "manifest.webmanifest";
+check("есть manifest.webmanifest", existsSync(resolve(ROOT, manifestPath)));
+let manifest = null;
+try { manifest = JSON.parse(read(manifestPath)); } catch { /* ниже */ }
+check("manifest — валидный JSON", !!manifest);
+if (manifest) {
+  for (const k of ["name", "short_name", "start_url", "display", "theme_color", "background_color"]) check(`manifest.${k}`, !!manifest[k]);
+  check("manifest.display = standalone", manifest.display === "standalone");
+  const icons = Array.isArray(manifest.icons) ? manifest.icons : [];
+  check("manifest.icons ≥ 2", icons.length >= 2, String(icons.length));
+  check("иконка 192", icons.some((i) => i.sizes === "192x192"));
+  check("иконка 512", icons.some((i) => i.sizes === "512x512"));
+  for (const i of icons) check(`иконка существует: ${i.src}`, existsSync(resolve(ROOT, i.src.replace(/^\//, ""))));
+}
+check("manifest подключён", /<link[^>]+rel="manifest"/.test(html));
+const apple = (html.match(/<link[^>]+rel="apple-touch-icon"[^>]+href="([^"]+)"/) || [])[1] || "";
+check("apple-touch-icon подключён", !!apple);
+if (apple) check("apple-touch-icon существует", existsSync(resolve(ROOT, apple.replace(/^\//, ""))));
+
+section("Терминал: доступность и переключение");
+const term = (html.match(/<div class="terminal" id="terminal"([^>]*)>/) || [])[1];
+check("контейнер терминала без hidden", term !== undefined && !/\bhidden\b/.test(term));
+check("у терминала есть тело с id", /id="terminal-body"/.test(html));
+check("toggle aria-controls → terminal-body", /aria-controls="terminal-body"/.test(html));
+check("toggle стартует развёрнутым", /class="terminal__toggle"[^>]*aria-expanded="true"/.test(html));
+check("JS управляет телом, а не контейнером", read("assets/js/main.js").includes("terminalBody.hidden"));
+
+section("Доступность: фокус, тач, уровни");
+check("нет англ. aria-label уровней", !/aria-label="(Expert|Proficient|Familiar)"/.test(html));
+check("уровни скрыты через sr-only", (html.match(/class="sr-only"/g) || []).length >= 5);
+check("CSS: .sr-only определён", css.includes(".sr-only"));
+check("CSS: глобальный focus-visible", /:focus-visible\s*\{/.test(css));
+check("CSS: touch-action", css.includes("touch-action: manipulation"));
+check("CSS: text-wrap balance", css.includes("text-wrap: balance"));
+
+section("Производительность");
+check("нет внешних render-blocking стилей", !/<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//.test(html));
+const cssKb = statSync(resolve(ROOT, "assets/css/style.css")).size / 1024;
+check(`CSS в бюджете (${cssKb.toFixed(1)}KB < 60)`, cssKb < 60);
+
+section("CI");
+check("есть workflow", existsSync(resolve(ROOT, ".github/workflows/checks.yml")));
+if (existsSync(resolve(ROOT, ".github/workflows/checks.yml"))) {
+  const wf = read(".github/workflows/checks.yml");
+  check("workflow запускает npm test", wf.includes("npm test"));
+}
+
+section("Service worker");
+const sw = read("sw.js");
+check("SW кэширует manifest", sw.includes("manifest.webmanifest"));
+check("SW кэширует иконки", sw.includes("icon-192") || sw.includes("icon-512"));
+
 console.log(failed === 0 ? "\n\x1b[32mВСЕ ПРОВЕРКИ ЗЕЛЁНЫЕ\x1b[0m\n" : `\n\x1b[31mПРОВАЛЕНО: ${failed}\x1b[0m\n`);
 process.exit(failed === 0 ? 0 : 1);

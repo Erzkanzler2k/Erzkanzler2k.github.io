@@ -205,6 +205,20 @@ check("один акцент", (css.match(/--accent:/g) || []).length === 1);
 check("нет Unbounded", !/Unbounded/.test(css) && !existsSync(resolve(ROOT, "assets/fonts/unbounded-400.woff2")));
 check("нет emoji", !/[\u{1F300}-\u{1FAFF}]/u.test(html));
 
+section("Web Interface Guidelines");
+const notFound = read("404.html");
+check("404: есть h1", /<h1[\s>]/.test(notFound));
+check("404: есть main", /<main[\s>]/.test(notFound));
+check("нет мёртвого .js-скрипта", !html.includes("document.documentElement.classList"));
+check("brand translate=no", /class="brand__text" translate="no"/.test(html));
+check("hero meta с &nbsp;", (html.match(/&nbsp;/g) || []).length >= 3);
+check("section-index aria-hidden", (html.match(/class="section-index" aria-hidden="true"/g) || []).length === 4);
+check("англ. токены с lang=en", /lang="en"/.test(html));
+check("CSS: font-display swap", /font-display:\s*swap/.test(css) && !/font-display:\s*optional/.test(css));
+check("CSS: body без overflow-x hidden", !/body\s*\{[^}]*overflow-x/.test(css));
+check("CSS: нет 11px текста", !/font-size:\s*11px/.test(css));
+check("CSS: overscroll-behavior", /overscroll-behavior:\s*contain/.test(css) && /overscroll-behavior:\s*none/.test(css));
+
 section("CI");
 check("есть workflow", existsSync(resolve(ROOT, ".github/workflows/checks.yml")));
 if (existsSync(resolve(ROOT, ".github/workflows/checks.yml"))) {

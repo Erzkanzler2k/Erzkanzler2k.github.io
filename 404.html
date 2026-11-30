@@ -44,7 +44,7 @@
       color: var(--text-3);
       margin: 0;
     }
-    p { color: var(--text-2); max-width: 44ch; margin: 16px auto 0; line-height: 1.65; }
+    p { color: var(--text-2); max-width: 44ch; margin: 16px auto 0; line-height: 1.65; text-wrap: pretty; }
     a {
       display: inline-flex;
       align-items: center;
@@ -63,15 +63,15 @@
   </style>
 </head>
 <body>
-  <div>
+  <main>
     <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
       <circle cx="4" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
       <circle cx="16" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
       <path d="M6.5 10h7" stroke="currentColor" stroke-width="1.5"></path>
     </svg>
-    <p class="code">404</p>
+    <h1 class="code">404</h1>
     <p>Такой страницы нет. Возможно, ссылка устарела или в адресе опечатка.</p>
     <a href="/">На главную <span aria-hidden="true">→</span></a>
-  </div>
+  </main>
 </body>
 </html>

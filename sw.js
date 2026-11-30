@@ -1,6 +1,6 @@
 /* Service Worker — cache-first for static assets, network-first for HTML */
 
-const CACHE_NAME = 'erzkanzler-v2';
+const CACHE_NAME = 'erzkanzler-v3';
 const OFFLINE_URL = '/index.html';
 
 const STATIC_ASSETS = [
@@ -23,6 +23,10 @@ const STATIC_ASSETS = [
   '/assets/fonts/unbounded-cyr-700.woff2',
   '/assets/img/og.jpg',
   '/favicon.svg',
+  '/manifest.webmanifest',
+  '/assets/img/icon-192.png',
+  '/assets/img/icon-512.png',
+  '/assets/img/apple-touch-icon.png',
   '/robots.txt',
   '/sitemap.xml',
 ];
